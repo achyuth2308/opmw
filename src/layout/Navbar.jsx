@@ -72,23 +72,29 @@ const Navbar = () => {
             >
                 <div
                     style={{
-                        maxWidth: 1200,
+                        maxWidth: 1400, // Slightly wider for centered layout
                         margin: '0 auto',
                         width: '100%',
                         display: 'flex',
                         alignItems: 'center',
-                        justifyContent: 'space-between',
                     }}
                 >
-                    {/* Logo */}
-                    <Link to="/" aria-label="OPMW Home" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
-                        <OPMWLogo size="md" showAnimation={false} />
-                    </Link>
+                    {/* Left: Logo (Takes 1 unit of space) */}
+                    <div style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
+                        <Link to="/" aria-label="OPMW Home" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+                            <OPMWLogo size="md" showAnimation={false} />
+                        </Link>
+                    </div>
 
-                    {/* Desktop nav */}
+                    {/* Center: Desktop Nav Links (Takes as much as needed, centered) */}
                     <nav
                         aria-label="Primary navigation"
-                        style={{ display: 'flex', alignItems: 'center', gap: 8 }}
+                        style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 4,
+                            justifyContent: 'center'
+                        }}
                         className="hidden-mobile"
                     >
                         {NAV_LINKS.map((link) => {
@@ -108,13 +114,13 @@ const Navbar = () => {
                                                 background: 'none',
                                                 border: 'none',
                                                 cursor: 'pointer',
-                                                padding: '8px 12px',
+                                                padding: '8px 16px',
                                                 borderRadius: 6,
                                                 color: 'var(--text-secondary)',
                                                 fontSize: 14,
                                                 fontWeight: 500,
                                                 fontFamily: 'Inter, sans-serif',
-                                                transition: 'color 200ms ease',
+                                                transition: 'all 200ms ease',
                                             }}
                                             onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-primary)' }}
                                             onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-secondary)' }}
@@ -135,9 +141,10 @@ const Navbar = () => {
                                                     style={{
                                                         position: 'absolute',
                                                         top: '100%',
-                                                        left: 0,
+                                                        left: '50%',
+                                                        transform: 'translateX(-50%)',
                                                         paddingTop: 8,
-                                                        minWidth: 200,
+                                                        minWidth: 220,
                                                         zIndex: 100,
                                                     }}
                                                 >
@@ -145,9 +152,9 @@ const Navbar = () => {
                                                         style={{
                                                             background: 'var(--surface-1)',
                                                             border: '1px solid var(--border)',
-                                                            borderRadius: 10,
+                                                            borderRadius: 12,
                                                             padding: 8,
-                                                            boxShadow: '0 24px 64px rgba(0,0,0,0.5)',
+                                                            boxShadow: '0 24px 64px rgba(0,0,0,0.6)',
                                                         }}
                                                     >
                                                         {link.children.map((child) => (
@@ -157,8 +164,8 @@ const Navbar = () => {
                                                                 style={({ isActive }) => ({
                                                                     display: 'flex',
                                                                     alignItems: 'center',
-                                                                    padding: '10px 14px',
-                                                                    borderRadius: 7,
+                                                                    padding: '12px 14px',
+                                                                    borderRadius: 8,
                                                                     textDecoration: 'none',
                                                                     fontSize: 14,
                                                                     fontWeight: 500,
@@ -194,7 +201,7 @@ const Navbar = () => {
                                     style={({ isActive }) => ({
                                         display: 'inline-flex',
                                         alignItems: 'center',
-                                        padding: '8px 12px',
+                                        padding: '8px 16px',
                                         borderRadius: 6,
                                         textDecoration: 'none',
                                         fontSize: 14,
@@ -211,14 +218,12 @@ const Navbar = () => {
                                 </NavLink>
                             )
                         })}
+                    </nav>
 
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginLeft: 12 }}>
-                            <Link to="/contact">
-                                <AnimatedButton variant="ghost" size="sm">
-                                    Get in Touch
-                                </AnimatedButton>
-                            </Link>
-
+                    {/* Right: Actions + Hamburger (Takes 1 unit of space) */}
+                    <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 12 }}>
+                        {/* Desktop Actions */}
+                        <div className="hidden-mobile" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                             {isAuthenticated ? (
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                                     <Link
@@ -267,25 +272,27 @@ const Navbar = () => {
                                 </Link>
                             )}
                         </div>
-                    </nav>
 
-                    {/* Mobile hamburger */}
-                    <button
-                        aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-                        aria-expanded={mobileOpen}
-                        onClick={() => setMobileOpen(!mobileOpen)}
-                        style={{
-                            display: 'none',
-                            background: 'none',
-                            border: 'none',
-                            cursor: 'pointer',
-                            color: 'var(--text-primary)',
-                            padding: 8,
-                        }}
-                        className="show-mobile"
-                    >
-                        {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-                    </button>
+                        {/* Mobile Hamburger (Visible only on mobile) */}
+                        <button
+                            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+                            aria-expanded={mobileOpen}
+                            onClick={() => setMobileOpen(!mobileOpen)}
+                            style={{
+                                background: 'none',
+                                border: 'none',
+                                cursor: 'pointer',
+                                color: 'var(--text-primary)',
+                                padding: 8,
+                                borderRadius: 8,
+                                position: 'relative',
+                                zIndex: 1001,
+                            }}
+                            className="show-mobile"
+                        >
+                            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+                        </button>
+                    </div>
                 </div>
             </motion.header>
 
@@ -372,11 +379,6 @@ const Navbar = () => {
                         })}
 
                         <div style={{ marginTop: 24, paddingTop: 24, borderTop: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: 10 }}>
-                            <Link to="/contact" style={{ display: 'block' }}>
-                                <AnimatedButton variant="ghost" size="lg" className="w-full">
-                                    Get in Touch
-                                </AnimatedButton>
-                            </Link>
 
                             {isAuthenticated ? (
                                 <>

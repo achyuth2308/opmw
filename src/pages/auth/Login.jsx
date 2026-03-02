@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { Eye, EyeOff, Loader2, AlertCircle } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
+import OPMWLogo from '@/components/shared/OPMWLogo'
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
 
@@ -73,8 +74,46 @@ const Login = () => {
                 justifyContent: 'center',
                 background: 'var(--surface-1)',
                 padding: '24px',
+                position: 'relative',
+                overflow: 'hidden',
             }}
         >
+            {/* Background Video */}
+            <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    opacity: 1,
+                    pointerEvents: 'none',
+                    zIndex: 0,
+                }}
+            >
+                <source src="/signup background.mp4" type="video/mp4" />
+            </video>
+
+            {/* Light contrast overlay for readability while keeping video visible */}
+            <div
+                aria-hidden="true"
+                style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: '100%',
+                    background: 'radial-gradient(circle at center, rgba(15,15,18,0.05) 0%, rgba(15,15,18,0.5) 100%)',
+                    zIndex: 0,
+                    pointerEvents: 'none',
+                }}
+            />
+
             {/* Ambient glow */}
             <div
                 aria-hidden="true"
@@ -87,6 +126,7 @@ const Login = () => {
                     height: 400,
                     background: 'radial-gradient(ellipse, rgba(110,231,250,0.04) 0%, transparent 70%)',
                     pointerEvents: 'none',
+                    zIndex: 0,
                 }}
             />
 
@@ -94,47 +134,23 @@ const Login = () => {
                 style={{
                     width: '100%',
                     maxWidth: 420,
-                    background: 'var(--surface-2)',
-                    border: '1px solid var(--border)',
+                    background: 'rgba(18, 18, 22, 0.65)',
+                    backdropFilter: 'blur(20px) saturate(180%)',
+                    WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+                    border: '1px solid rgba(255, 255, 255, 0.08)',
                     borderRadius: 16,
                     padding: 'clamp(28px, 5vw, 44px)',
                     position: 'relative',
                     zIndex: 1,
+                    boxShadow: '0 24px 80px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.03)',
                 }}
             >
                 {/* Logo */}
-                <Link
-                    to="/"
-                    style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 10,
-                        textDecoration: 'none',
-                        marginBottom: 32,
-                    }}
-                >
-                    <div
-                        style={{
-                            width: 36,
-                            height: 36,
-                            borderRadius: 8,
-                            background: 'rgba(110,231,250,0.1)',
-                            border: '1.5px solid rgba(110,231,250,0.25)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            fontSize: 12,
-                            fontWeight: 700,
-                            fontFamily: 'JetBrains Mono, monospace',
-                            color: 'var(--accent)',
-                        }}
-                    >
-                        OP
-                    </div>
-                    <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.01em' }}>
-                        OPMW
-                    </span>
-                </Link>
+                <div style={{ marginBottom: 32 }}>
+                    <Link to="/" aria-label="OPMW Home" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>
+                        <OPMWLogo size="md" showAnimation={false} />
+                    </Link>
+                </div>
 
                 <h1
                     style={{

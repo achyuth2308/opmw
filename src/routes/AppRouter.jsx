@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import RootLayout from '@/layout/RootLayout'
 import ProtectedRoute from '@/components/auth/ProtectedRoute'
 
@@ -113,7 +113,9 @@ const AppRouter = () => (
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/services/bpo" element={<BPOServices />} />
-                <Route path="/services/it" element={<ITWeb />} />
+                <Route path="/services/it-web" element={<ITWeb />} />
+                <Route path="/services/it" element={<Navigate to="/services/it-web" replace />} />
+                <Route path="/services/it_web" element={<Navigate to="/services/it-web" replace />} />
                 <Route path="/services/hrms" element={<HRMS />} />
                 <Route path="*" element={<NotFound />} />
             </Route>

@@ -18,7 +18,7 @@ const WhyOPMW = () => {
                 style={{
                     maxWidth: 1200,
                     margin: '0 auto',
-                    padding: 'clamp(64px, 8vw, 120px) clamp(24px, 5vw, 80px)',
+                    padding: 'clamp(32px, 5vw, 64px) clamp(24px, 5vw, 80px)',
                 }}
             >
                 {/* Header */}

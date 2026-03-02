@@ -31,6 +31,8 @@ const ProjectCard = ({ project, onClick }) => {
                 cursor: 'pointer',
                 position: 'relative',
                 overflow: 'hidden',
+                height: '100%',
+                boxSizing: 'border-box',
             }}
             role="button"
             tabIndex={0}

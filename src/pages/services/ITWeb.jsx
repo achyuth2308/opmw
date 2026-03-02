@@ -27,13 +27,6 @@ const IT_FEATURES = [
             'Modular, infrastructure-aware platforms designed for real-time monitoring and multi-site operations.',
     },
     {
-        id: 'erp',
-        icon: Database,
-        title: 'ERP & Workflow Systems',
-        description:
-            'End-to-end ERP platforms with role-based access, audit trails, and workflow automation for SME and enterprise clients.',
-    },
-    {
         id: 'corporate-sites',
         icon: Globe,
         title: 'Corporate Website Development',
@@ -41,9 +34,16 @@ const IT_FEATURES = [
             'High-performance corporate websites built for conversion, SEO, and brand excellence.',
     },
     {
+        id: 'erp',
+        icon: Database,
+        title: 'ERP & Workflow Systems',
+        description:
+            'End-to-end ERP platforms with role-based access, audit trails, and workflow automation for SME and enterprise clients.',
+    },
+    {
         id: 'mnc',
         icon: Code2,
-        title: 'MNC Collaborative Projects',
+        title: 'MNC Collaborative Technology Projects',
         description:
             'Engineering partnerships with large enterprises — white-label development, capacity augmentation, and project delivery.',
     },
@@ -62,62 +62,14 @@ const ITWeb = () => {
     return (
         <>
             <ServiceHero
-                label="IT & Web Applications"
-                headline="Enterprise Applications. Web-First Architecture."
-                subtext="We design and deliver production-grade web applications, ERP systems, and enterprise platforms — built by a team with real delivery experience across industries."
+                label="IT & Web Application Division"
+                headline="Systems that actually work."
+                subtext="Not every business needs complex software. Our IT division develops web-based applications tailored to your specific workflow — delivering practical, scalable, and long-term solutions."
                 ctaLabel="Talk to Our Engineering Team"
                 ctaHref="/contact"
                 trustItems={['40 IT Developers', 'Laravel · React · .NET', 'MNC Collaborations']}
+                image="/OPMW Images/IT&WebApplicationDivision.png"
             />
-
-            {/* Stack showcase */}
-            <SectionWrapper className="section-gutter">
-                <div
-                    style={{
-                        maxWidth: 1200,
-                        margin: '0 auto',
-                        padding: 'clamp(32px, 4vw, 56px) clamp(24px, 5vw, 80px)',
-                    }}
-                >
-                    <p
-                        className="text-label"
-                        style={{ color: 'var(--text-muted)', textAlign: 'center', marginBottom: 20 }}
-                    >
-                        Core Technology Stack
-                    </p>
-                    <div
-                        style={{
-                            display: 'flex',
-                            flexWrap: 'wrap',
-                            gap: 10,
-                            justifyContent: 'center',
-                        }}
-                    >
-                        {STACK_ITEMS.map((item, i) => (
-                            <motion.div
-                                key={item.label}
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.35, delay: i * 0.06 }}
-                                style={{
-                                    padding: '8px 20px',
-                                    borderRadius: 8,
-                                    border: `1px solid ${item.color}`,
-                                    background: `${item.color}15`,
-                                    fontSize: 13,
-                                    fontFamily: 'JetBrains Mono, monospace',
-                                    fontWeight: 600,
-                                    color: 'var(--text-primary)',
-                                    letterSpacing: '0.04em',
-                                }}
-                            >
-                                {item.label}
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-            </SectionWrapper>
 
             <FeatureGrid
                 sectionLabel="Our Services"

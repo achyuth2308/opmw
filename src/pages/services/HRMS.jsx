@@ -211,6 +211,7 @@ const HRMS = () => {
                 ctaLabel="Request a Free Demo"
                 ctaHref="#demo"
                 trustItems={['200+ Employees Managed', 'Multi-Branch Ready', 'Payroll Automation', 'Compliance Built-In']}
+                image="/OPMW Images/HRMS–ProprietaryProduct.png"
             />
 
             {/* Dashboard mockup */}

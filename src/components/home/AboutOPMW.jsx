@@ -26,7 +26,7 @@ const AboutOPMW = () => {
     return (
         <section
             style={{
-                padding: 'clamp(48px, 6vw, 80px) clamp(24px, 5vw, 80px)',
+                padding: 'clamp(32px, 5vw, 64px) clamp(24px, 5vw, 80px)',
                 position: 'relative',
             }}
         >

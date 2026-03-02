@@ -10,6 +10,7 @@ export const DIVISIONS = [
         tags: ['Non-Voice', 'Voice', 'Amazon'],
         href: '/services/bpo',
         accentColor: 'rgba(110,231,250,0.12)',
+        image: '/OPMW Images/BPO & Process Management.png',
     },
     {
         id: 'it',
@@ -20,6 +21,7 @@ export const DIVISIONS = [
         tags: ['Laravel', 'React', '.NET'],
         href: '/services/it-web',
         accentColor: 'rgba(110,231,250,0.12)',
+        image: '/OPMW Images/IT&WebApplicationDivision.png',
     },
     {
         id: 'hrms',
@@ -30,5 +32,6 @@ export const DIVISIONS = [
         tags: ['SaaS', 'Cloud', 'Enterprise'],
         href: '/services/hrms',
         accentColor: 'rgba(110,231,250,0.12)',
+        image: '/OPMW Images/HRMS–ProprietaryProduct.png',
     },
 ]

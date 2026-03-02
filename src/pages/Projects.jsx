@@ -19,7 +19,7 @@ const Projects = () => {
             {/* Hero */}
             <section
                 style={{
-                    padding: 'clamp(80px, 10vw, 140px) clamp(24px, 5vw, 80px) clamp(40px, 5vw, 64px)',
+                    padding: 'clamp(60px, 8vw, 110px) clamp(24px, 5vw, 80px) clamp(40px, 5vw, 64px)',
                     textAlign: 'center',
                     position: 'relative',
                 }}
@@ -111,6 +111,7 @@ const Projects = () => {
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.4, delay: i * 0.06 }}
+                                    style={{ height: '100%' }}
                                 >
                                     <ProjectCard
                                         project={project}

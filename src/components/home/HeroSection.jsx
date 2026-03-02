@@ -26,7 +26,7 @@ const HeroSection = () => {
             ref={sectionRef}
             style={{
                 height: 'calc(100vh - 64px)', // Fixed height matching the screen minus navbar
-                minHeight: '600px', // Fallback for extremely short screens
+                minHeight: '800px', // Fallback for extremely short screens
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -124,11 +124,11 @@ const HeroSection = () => {
                 >
                     <span style={{ display: 'block' }}>
                         One Platform
-                        <span style={{ color: 'var(--accent)' }}>.</span>
+                        <span className="text-gradient-accent">.</span>
                     </span>
                     <span style={{ display: 'block' }}>
                         Multiple Solutions
-                        <span style={{ color: 'var(--accent)' }}>.</span>
+                        <span className="text-gradient-accent">.</span>
                     </span>
                 </motion.h1>
 
@@ -142,6 +142,11 @@ const HeroSection = () => {
                         letterSpacing: '0.2em',
                         textTransform: 'uppercase',
                         color: 'var(--text-muted)',
+                        background: 'linear-gradient(90deg, var(--text-muted) 0%, var(--text-secondary) 50%, var(--text-muted) 100%)',
+                        backgroundSize: '200% auto',
+                        WebkitBackgroundClip: 'text',
+                        WebkitTextFillColor: 'transparent',
+                        animation: 'shimmer 4s linear infinite',
                     }}
                 >
                     Scalable Execution at Scale

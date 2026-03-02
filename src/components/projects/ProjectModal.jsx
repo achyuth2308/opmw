@@ -37,7 +37,18 @@ const ProjectModal = ({ project, onClose }) => {
     return (
         <AnimatePresence>
             {project && (
-                <>
+                <div
+                    style={{
+                        position: 'fixed',
+                        inset: 0,
+                        zIndex: 9000,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '24px clamp(20px, 4vw, 40px)',
+                        pointerEvents: 'none',
+                    }}
+                >
                     {/* Backdrop */}
                     <motion.div
                         key="backdrop"
@@ -47,12 +58,12 @@ const ProjectModal = ({ project, onClose }) => {
                         transition={{ duration: 0.25 }}
                         onClick={onClose}
                         style={{
-                            position: 'fixed',
+                            position: 'absolute',
                             inset: 0,
-                            background: 'rgba(0,0,0,0.75)',
-                            backdropFilter: 'blur(8px)',
-                            WebkitBackdropFilter: 'blur(8px)',
-                            zIndex: 9000,
+                            background: 'rgba(0,0,0,0.85)',
+                            backdropFilter: 'blur(10px)',
+                            WebkitBackdropFilter: 'blur(10px)',
+                            pointerEvents: 'auto',
                         }}
                         aria-hidden="true"
                     />
@@ -60,27 +71,27 @@ const ProjectModal = ({ project, onClose }) => {
                     {/* Modal panel */}
                     <motion.div
                         key="modal"
-                        initial={{ opacity: 0, y: 32, scale: 0.97 }}
+                        initial={{ opacity: 0, y: 40, scale: 0.96 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 24, scale: 0.97 }}
-                        transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+                        exit={{ opacity: 0, y: 32, scale: 0.96 }}
+                        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                         role="dialog"
                         aria-modal="true"
                         aria-label={project.title}
+                        onClick={(e) => e.stopPropagation()}
                         style={{
-                            position: 'fixed',
-                            top: '50%',
-                            left: '50%',
-                            transform: 'translate(-50%, -50%)',
-                            zIndex: 9001,
-                            width: 'min(660px, calc(100vw - 40px))',
-                            maxHeight: '88vh',
+                            position: 'relative',
+                            zIndex: 1,
+                            width: '100%',
+                            maxWidth: 680,
+                            maxHeight: 'min(90vh, 800px)',
                             overflowY: 'auto',
                             background: '#0F1219',
                             border: `1px solid ${colors.border}`,
-                            borderRadius: 18,
-                            padding: 'clamp(24px, 4vw, 48px)',
-                            boxShadow: `0 0 80px ${colors.bg}, 0 40px 100px rgba(0,0,0,0.6)`,
+                            borderRadius: 24,
+                            padding: 'clamp(28px, 5vw, 56px)',
+                            boxShadow: `0 0 100px ${colors.bg}, 0 40px 120px rgba(0,0,0,0.7)`,
+                            pointerEvents: 'auto',
                         }}
                     >
                         {/* Close button */}
@@ -293,7 +304,7 @@ const ProjectModal = ({ project, onClose }) => {
                             </div>
                         </div>
                     </motion.div>
-                </>
+                </div>
             )}
         </AnimatePresence>
     )
